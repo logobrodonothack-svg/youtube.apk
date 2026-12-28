@@ -1,0 +1,204 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated YouTube user account profile and preferences. Private to the owning user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "Display name shown on account and comments." },
+        "handle": { "type": "string", "description": "Channel handle starting with @." },
+        "email": { "type": "string", "description": "Optional Google account email (strictly owner-read only)." },
+        "photoUrl": { "type": "string", "description": "Optional Google profile photo URL." },
+        "bio": { "type": "string", "description": "Optional channel description." },
+        "channelCreated": { "type": "boolean", "description": "Whether the user has created their YouTube channel." },
+        "channelName": { "type": "string", "description": "Custom channel name (1-80 chars)." },
+        "channelHandle": { "type": "string", "description": "Custom channel handle starting with @ (1-40 chars)." },
+        "channelUrl": { "type": "string", "description": "Channel URL (up to 160 chars)." },
+        "channelDescription": { "type": "string", "description": "Full channel About description (up to 1000 chars)." },
+        "profileImageUri": { "type": "string", "description": "Optional device-local profile picture image URI selected via Photo Picker." },
+        "bannerImageUri": { "type": "string", "description": "Optional device-local background banner image URI selected via Photo Picker." },
+        "themePreference": { "type": "string", "enum": ["SYSTEM", "LIGHT", "DARK"] },
+        "notificationsEnabled": { "type": "boolean" },
+        "autoplayEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "handle", "themePreference", "notificationsEnabled", "autoplayEnabled", "createdAt", "updatedAt"]
+    },
+    "SavedVideo": {
+      "title": "SavedVideo",
+      "description": "Per-video user state covering watch history, progress, likes, dislikes, and Watch Later.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "videoId": { "type": "string" },
+        "title": { "type": "string" },
+        "channelName": { "type": "string" },
+        "channelHandle": { "type": "string" },
+        "duration": { "type": "string" },
+        "viewsLabel": { "type": "string" },
+        "category": { "type": "string" },
+        "liked": { "type": "boolean" },
+        "disliked": { "type": "boolean" },
+        "watchLater": { "type": "boolean" },
+        "watched": { "type": "boolean" },
+        "progressPercent": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "videoId", "title", "channelName", "channelHandle", "duration", "viewsLabel", "category", "liked", "disliked", "watchLater", "watched", "progressPercent", "createdAt", "updatedAt"]
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "description": "Channel subscription record owned by the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "channelId": { "type": "string" },
+        "channelName": { "type": "string" },
+        "channelHandle": { "type": "string" },
+        "subscribersLabel": { "type": "string" },
+        "bellEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "channelId", "channelName", "channelHandle", "subscribersLabel", "bellEnabled", "createdAt", "updatedAt"]
+    },
+    "Playlist": {
+      "title": "Playlist",
+      "description": "Custom playlist owned by the user with bounded video ID list.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PRIVATE", "UNLISTED", "PUBLIC"] },
+        "videoIds": { "type": "array", "description": "Up to 50 video IDs." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "name", "visibility", "videoIds", "createdAt", "updatedAt"]
+    },
+    "UserComment": {
+      "title": "UserComment",
+      "description": "User-authored video comment or note synced to their account.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "videoId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorHandle": { "type": "string" },
+        "text": { "type": "string" },
+        "likesCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "videoId", "authorName", "authorHandle", "text", "likesCount", "createdAt", "updatedAt"]
+    },
+    "UploadedVideo": {
+      "title": "UploadedVideo",
+      "description": "User-uploaded video metadata published from the Create page.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "videoUri": { "type": "string" },
+        "durationLabel": { "type": "string" },
+        "fileName": { "type": "string" },
+        "sizeLabel": { "type": "string" },
+        "category": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "UNLISTED", "PRIVATE"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "title", "description", "videoUri", "durationLabel", "category", "visibility", "createdAt", "updatedAt"]
+    },
+    "UserPost": {
+      "title": "UserPost",
+      "description": "Community post with caption and up to 100 selected photo/video carousel items.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "caption": { "type": "string" },
+        "mediaUris": { "type": "array", "description": "Up to 100 photo/video URI strings." },
+        "mediaTypes": { "type": "array", "description": "Parallel array of IMAGE or VIDEO types (up to 100)." },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "UNLISTED", "PRIVATE"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "caption", "mediaUris", "mediaTypes", "visibility", "createdAt", "updatedAt"]
+    },
+    "Story": {
+      "title": "Story",
+      "description": "User channel story with photo or video up to 60 seconds, likes, and optional caption.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "mediaUri": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["IMAGE", "VIDEO"] },
+        "caption": { "type": "string" },
+        "durationSeconds": { "type": "integer", "description": "Duration in seconds (1 to 60)." },
+        "likesCount": { "type": "integer" },
+        "liked": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "mediaUri", "mediaType", "caption", "durationSeconds", "likesCount", "liked", "createdAt", "updatedAt"]
+    },
+    "StoryComment": {
+      "title": "StoryComment",
+      "description": "Comment posted on a channel story.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "storyId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorHandle": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "storyId", "authorName", "authorHandle", "text", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only YouTube account profile and preferences."
+    },
+    "/users/{userId}/savedVideos/{videoId}": {
+      "schema": { "$ref": "#/entities/SavedVideo" },
+      "description": "Per-video watch history, progress, likes, dislikes, and Watch Later state."
+    },
+    "/users/{userId}/subscriptions/{channelId}": {
+      "schema": { "$ref": "#/entities/Subscription" },
+      "description": "Channels subscribed to by the signed-in user."
+    },
+    "/users/{userId}/playlists/{playlistId}": {
+      "schema": { "$ref": "#/entities/Playlist" },
+      "description": "Custom playlists created by the signed-in user."
+    },
+    "/users/{userId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/UserComment" },
+      "description": "Comments posted by the signed-in user."
+    },
+    "/users/{userId}/uploadedVideos/{videoId}": {
+      "schema": { "$ref": "#/entities/UploadedVideo" },
+      "description": "Videos published by the user from the Create page."
+    },
+    "/users/{userId}/posts/{postId}": {
+      "schema": { "$ref": "#/entities/UserPost" },
+      "description": "Carousel posts created by the user with up to 100 photo/video items."
+    },
+    "/users/{userId}/stories/{storyId}": {
+      "schema": { "$ref": "#/entities/Story" },
+      "description": "Channel stories with photo or video up to 60 seconds."
+    },
+    "/users/{userId}/stories/{storyId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/StoryComment" },
+      "description": "Comments on a user channel story."
+    }
+  }
+}

@@ -1,0 +1,37 @@
+<resources>
+    <string name="app_name">YouTube</string>
+    <string name="continue_with_google">Continue with Google</string>
+    <string name="auth_title">Sign in to YouTube</string>
+    <string name="auth_subtitle">Access your subscriptions, watch history, liked videos, and custom playlists synced with your Google account.</string>
+    <string name="auth_terms_note">Your YouTube account data is securely stored and private to your signed-in Google account.</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_shorts">Shorts</string>
+    <string name="nav_create">Create</string>
+    <string name="nav_subscriptions">Subscriptions</string>
+    <string name="nav_you">You</string>
+    <string name="search_hint">Search YouTube</string>
+    <string name="subscribe">Subscribe</string>
+    <string name="subscribed">Subscribed</string>
+    <string name="watch_later">Watch later</string>
+    <string name="liked_videos">Liked videos</string>
+    <string name="history">History</string>
+    <string name="playlists">Playlists</string>
+    <string name="sign_out">Sign out</string>
+    <string name="switch_account">Switch account</string>
+    <string name="edit_profile">Edit profile</string>
+    <string name="create_playlist">New playlist</string>
+    <string name="add_comment_hint">Add a comment...</string>
+    <string name="cd_youtube_logo">YouTube logo</string>
+    <string name="cd_search">Search videos</string>
+    <string name="cd_notifications">Notifications</string>
+    <string name="cd_account_avatar">Account profile photo</string>
+    <string name="cd_close">Close</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_play_pause">Play or pause</string>
+    <string name="cd_like">Like video</string>
+    <string name="cd_dislike">Dislike video</string>
+    <string name="cd_share">Share video</string>
+    <string name="cd_save">Save to playlist</string>
+    <string name="cd_more">More options</string>
+    <string name="cd_bell">Toggle notifications</string>
+</resources>

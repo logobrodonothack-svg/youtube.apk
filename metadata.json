@@ -1,0 +1,6 @@
+{
+  "name": "YouTube",
+  "description": "Video streaming and creator app with Google Sign-In, synced account library, playlists, watch history, likes, comments, and subscriptions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
